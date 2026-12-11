@@ -27,7 +27,7 @@ class ProbeAssetWorkflow:
         probe = await workflow.execute_activity(
             "probe_asset",
             args=(input.asset_id, input.storage_key),
-            start_to_close_timeout=timedelta(seconds=120),
+            start_to_close_timeout=timedelta(seconds=600),
             retry_policy=RetryPolicy(maximum_attempts=3),
         )
 
@@ -39,7 +39,7 @@ class ProbeAssetWorkflow:
                 workflow.execute_activity(
                     "detect_beats_activity",
                     args=(input.asset_id, input.storage_key),
-                    start_to_close_timeout=timedelta(seconds=300),
+                    start_to_close_timeout=timedelta(seconds=1200),
                     retry_policy=RetryPolicy(maximum_attempts=2),
                 )
             )
@@ -47,7 +47,7 @@ class ProbeAssetWorkflow:
                 workflow.execute_activity(
                     "analyze_loudness_activity",
                     args=(input.asset_id, input.storage_key),
-                    start_to_close_timeout=timedelta(seconds=300),
+                    start_to_close_timeout=timedelta(seconds=1200),
                     retry_policy=RetryPolicy(maximum_attempts=2),
                 )
             )
@@ -66,7 +66,7 @@ class ProbeAssetWorkflow:
                 workflow.execute_activity(
                     "detect_shot_boundaries_activity",
                     args=(input.asset_id, input.storage_key, fps),
-                    start_to_close_timeout=timedelta(seconds=300),
+                    start_to_close_timeout=timedelta(seconds=1200),
                     retry_policy=RetryPolicy(maximum_attempts=2),
                 )
             )
@@ -76,7 +76,7 @@ class ProbeAssetWorkflow:
                 workflow.execute_activity(
                     "compute_clip_heatmap_activity",
                     args=(input.asset_id, input.storage_key),
-                    start_to_close_timeout=timedelta(seconds=300),
+                    start_to_close_timeout=timedelta(seconds=1200),
                     retry_policy=RetryPolicy(maximum_attempts=2),
                 )
             )
@@ -84,7 +84,7 @@ class ProbeAssetWorkflow:
                 workflow.execute_activity(
                     "compute_clip_semantic_activity",
                     args=(input.asset_id, input.storage_key),
-                    start_to_close_timeout=timedelta(seconds=600),
+                    start_to_close_timeout=timedelta(seconds=2400),
                     retry_policy=RetryPolicy(maximum_attempts=2),
                 )
             )
@@ -92,7 +92,7 @@ class ProbeAssetWorkflow:
                 workflow.execute_activity(
                     "analyze_clip_emotion_activity",
                     args=(input.asset_id, input.storage_key),
-                    start_to_close_timeout=timedelta(seconds=600),
+                    start_to_close_timeout=timedelta(seconds=2400),
                     retry_policy=RetryPolicy(maximum_attempts=2),
                 )
             )
@@ -100,7 +100,7 @@ class ProbeAssetWorkflow:
                 workflow.execute_activity(
                     "compute_clip_capability_activity",
                     args=(input.asset_id, input.storage_key),
-                    start_to_close_timeout=timedelta(seconds=600),
+                    start_to_close_timeout=timedelta(seconds=2400),
                     retry_policy=RetryPolicy(maximum_attempts=2),
                 )
             )
@@ -117,7 +117,7 @@ class ProbeAssetWorkflow:
             scene_depth_result = await workflow.execute_activity(
                 "analyze_scene_depth_activity",
                 args=(input.asset_id, input.storage_key, fps, shot_boundaries),
-                start_to_close_timeout=timedelta(seconds=600),
+                start_to_close_timeout=timedelta(seconds=2400),
                 retry_policy=RetryPolicy(maximum_attempts=2),
             )
             results.append(scene_depth_result)
