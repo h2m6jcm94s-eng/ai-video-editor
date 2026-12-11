@@ -563,8 +563,11 @@ def clean_cutlist_payload(data):
         if isinstance(obj, dict):
             for k, v in list(obj.items()):
                 if v is None:
+                    # List-typed fields must stay lists, not strings.
+                    if k in ['words', 'emphasisWords', 'emphasis_words']:
+                        obj[k] = []
                     # If the key expects a timestamp/number, give it 0.0
-                    if k.endswith('S') or k in ['duration', 'start', 'end', 'sourceWindowStartS', 'sourceWindowEndS']:
+                    elif k.endswith('S') or k in ['duration', 'start', 'end', 'sourceWindowStartS', 'sourceWindowEndS']:
                         obj[k] = 0.0
                     else:
                         obj[k] = ""  # Otherwise give it an empty string
