@@ -78,11 +78,13 @@ async def run_worker(
             # NOTE: temporalio 1.28 Client has no close()/async-context support;
             # the gRPC channel is cleaned up when the process exits.
             client = await Client.connect(host, namespace=namespace)
+            max_acts = int(os.environ.get("WORKER_MAX_CONCURRENT_ACTIVITIES", "2"))
             worker = Worker(
                 client,
                 task_queue=task_queue,
                 activities=activities,
                 workflows=workflows,
+                max_concurrent_activities=max_acts,
             )
             logger.info(
                 "Worker connected and polling",
