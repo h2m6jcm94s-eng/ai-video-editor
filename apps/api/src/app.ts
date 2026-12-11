@@ -76,7 +76,7 @@ export async function buildApp() {
 
   if (process.env.E2E !== "1") {
     await app.register(rateLimit, {
-      max: process.env.NODE_ENV === "test" ? 10000 : 60,
+      max: process.env.NODE_ENV === "test" ? 10000 : Number(process.env.RATE_LIMIT_MAX ?? 600),
       timeWindow: "1 minute",
       keyGenerator: (req) => req.userId ?? req.ip,
       onExceeded: async (req) => {
