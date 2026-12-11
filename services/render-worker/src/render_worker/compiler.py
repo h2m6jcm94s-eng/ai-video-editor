@@ -2492,6 +2492,7 @@ def compile_timeline(
         )
 
         if filter_parts:
+            filter_parts.insert(0, "[0:v]null[v0]")
             filter_parts.append(f"[{final_label}]format=yuv420p[outv]")
             final_label = "outv"
             video_filter_complex = ";".join(filter_parts)
