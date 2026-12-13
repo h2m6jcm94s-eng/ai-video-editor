@@ -73,9 +73,12 @@ def _default_max_workers() -> int:
     concurrently. Limit to half the cores (max 4); Linux/Mac can use all cores.
     """
     cpu_count = os.cpu_count() or 1
+    env_val = os.environ.get("HEATMAP_MAX_WORKERS")
+    if env_val and env_val.isdigit() and int(env_val) > 0:
+        return int(env_val)
     if platform.system() == "Windows":
         return min(4, cpu_count // 2)
-    return cpu_count
+    return max(1, min(2, cpu_count))
 
 
 def _sample_frames(

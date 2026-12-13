@@ -94,7 +94,7 @@ def _wait_for_ports(ports: list[tuple[str, int]], timeout: float = 60.0) -> bool
 
 def _infra_ports() -> list[tuple[str, int]]:
     return [
-        ("localhost", 5432),
+        ("localhost", 5433),
         ("localhost", 6379),
         ("localhost", 7233),
         ("localhost", 9000),
@@ -142,6 +142,7 @@ def _run_migrations() -> bool:
     result = subprocess.run(
         ["pnpm", "--filter", "@ai-video-editor/api", "db:migrate"],
         cwd=ROOT,
+        shell=True,
     )
     if result.returncode != 0:
         print(_red("Migrations failed."))

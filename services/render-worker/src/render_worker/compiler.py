@@ -48,7 +48,7 @@ _slot_window_fallback_lock = threading.Lock()
 # manually by the operator. The compiler prefers these over system fonts so text
 # renders consistently across machines.
 _BUNDLED_FONT_DIR = os.environ.get(
-    "AVE_FONT_DIR", "E:/ai-video-editor-storage/fonts/display"
+    "AVE_FONT_DIR", "C:/Users/Shubh/Documents/ai-video-editor-storage/fonts/display"
 )
 
 # Canonical display font filenames (all SIL Open Font License or freely usable).
@@ -1068,7 +1068,7 @@ def _apply_video_effects(
         elif etype == "film_grain":
             intensity = _get_param(params, "intensity", 0.2)
             filters.append(
-                f"noise=c0s={intensity * 10}:allf=t+u:enable='{_enable_expr(rel_start, rel_end)}'"
+                f"noise=c0s={int(intensity * 10)}:allf=t+u:enable='{_enable_expr(rel_start, rel_end)}'"
             )
 
         elif etype == "shake":
@@ -1103,7 +1103,7 @@ def _apply_video_effects(
                 f"enable='{_enable_expr(rel_start, rel_end)}'"
             )
             filters.append(
-                f"noise=c0s={intensity * 8}:allf=t+u:"
+                f"noise=c0s={int(intensity * 8)}:allf=t+u:"
                 f"enable='{_enable_expr(rel_start, rel_end)}'"
             )
 
@@ -2492,6 +2492,7 @@ def compile_timeline(
         )
 
         if filter_parts:
+            filter_parts.insert(0, "[0:v]null[v0]")
             filter_parts.append(f"[{final_label}]format=yuv420p[outv]")
             final_label = "outv"
             video_filter_complex = ";".join(filter_parts)

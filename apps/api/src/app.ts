@@ -76,7 +76,7 @@ export async function buildApp() {
 
   if (process.env.E2E !== "1") {
     await app.register(rateLimit, {
-      max: process.env.NODE_ENV === "test" ? 10000 : 60,
+      max: process.env.NODE_ENV === "test" ? 10000 : Number(process.env.RATE_LIMIT_MAX ?? 600),
       timeWindow: "1 minute",
       keyGenerator: (req) => req.userId ?? req.ip,
       onExceeded: async (req) => {
@@ -143,7 +143,7 @@ export async function buildApp() {
   // assets accessible to the web frontend without needing presigned R2 URLs.
   app.get("/storage/*", async (request, reply) => {
     const key = (request.params as Record<string, string>)["*"];
-    const storageRoot = process.env.STORAGE_ROOT || "E:\\ai-video-editor-storage";
+    const storageRoot = process.env.STORAGE_ROOT || "C:\Users\Shubh\Documents\ai-video-editor-storage";
     const resolvedRoot = path.resolve(storageRoot);
     const filePath = path.resolve(path.join(resolvedRoot, key));
 
@@ -167,6 +167,12 @@ export async function buildApp() {
       return;
     }
     if (request.url === "/api/billing/webhook") {
+      return;
+    }
+    if (
+      request.url.startsWith("/api/renders/") &&
+      (request.url.endsWith("/complete") || request.url.endsWith("/outcomes"))
+    ) {
       return;
     }
     await requireAuth(request, reply);
